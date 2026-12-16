@@ -1,20 +1,25 @@
-import { Routes, Route } from "react-router-dom";
-import './App.css'
-import HomePage from "./pages/Home";
-import LoginScreen from "./pages/auth";import AdminLayout from "./pages/admin/AdminLayout";
-'./pages/auth'
+
+import { Routes, Route, useNavigate } from "react-router-dom";
+import "./App.css";
+
+import AdminLayout from "./pages/admin/AdminLayout";
+import Home from "./pages/Home";
+import Auth from "./pages/auth";
 
 function App() {
-  // Fonction de connexion
+  const navigate = useNavigate();
+
+  // Fonction appelée après une connexion réussie
   const handleLogin = () => {
-    console.log('Connexion réussie');
+    console.log("Connexion réussie");
+    navigate("/admin");
   };
 
   return (
     <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/auth" element={<LoginScreen onLogin={handleLogin} />} />
-      <Route path="/adminLayout" element={<AdminLayout />} />
+      <Route path="/" element={<Home />} />
+      <Route path="/auth" element={<Auth onLogin={handleLogin} />} />
+      <Route path="/admin" element={<AdminLayout />} />
     </Routes>
   );
 }
